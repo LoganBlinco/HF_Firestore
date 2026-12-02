@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace HF_Firestore.Domain
+namespace HF_Firestore.FirestoreAPI.Domain
 {
     public sealed record FirestoreArray : FirestoreValue
     {

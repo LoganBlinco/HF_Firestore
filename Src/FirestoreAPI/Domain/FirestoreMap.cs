@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
-namespace HF_Firestore.Domain
+namespace HF_Firestore.FirestoreAPI.Domain
 {
     public sealed record FirestoreMap : FirestoreValue
     {

@@ -1,4 +1,4 @@
-namespace HF_Firestore.Domain
+namespace HF_Firestore.FirestoreAPI.Domain
 {
     public sealed record FirestoreInteger : FirestoreValue
     {

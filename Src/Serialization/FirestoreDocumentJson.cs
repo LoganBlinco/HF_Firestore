@@ -1,5 +1,5 @@
 using System;
-using HF_Firestore.Domain;
+using HF_Firestore.FirestoreAPI.Domain;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Serialization;

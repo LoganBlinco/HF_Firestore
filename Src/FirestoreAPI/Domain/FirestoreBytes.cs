@@ -1,6 +1,6 @@
 using System;
 
-namespace HF_Firestore.Domain
+namespace HF_Firestore.FirestoreAPI.Domain
 {
     public sealed record FirestoreBytes : FirestoreValue
     {

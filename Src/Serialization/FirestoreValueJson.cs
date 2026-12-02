@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using HF_Firestore.Domain;
+using HF_Firestore.FirestoreAPI.Domain;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 

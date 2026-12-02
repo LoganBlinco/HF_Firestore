@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using HF_Firestore.Domain;
+using HF_Firestore.FirestoreAPI.Domain;
 
 namespace HF_Firestore.Examples
 {
