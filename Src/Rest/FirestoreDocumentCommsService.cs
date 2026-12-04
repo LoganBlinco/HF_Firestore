@@ -7,6 +7,7 @@ using HoldfastLoom.Features.Comms.Domain;
 
 namespace HF_Firestore.Rest
 {
+    [Holdfast.Modding.ServerOnly]
     public sealed class FirestoreDocumentCommsService
     {
         private readonly FirebaseAuthenticationService _authentication;

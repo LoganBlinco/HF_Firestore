@@ -2,6 +2,7 @@ using Newtonsoft.Json;
 
 namespace HF_Firestore.Authentication.Infrastructure
 {
+    [Holdfast.Modding.ServerOnly]
     internal sealed class FirebaseAnonymousSignInResponse
     {
         [JsonProperty("idToken", Required = Required.Always)]

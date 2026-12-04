@@ -2,6 +2,7 @@ using System;
 
 namespace HF_Firestore.Authentication.Domain
 {
+    [Holdfast.Modding.ServerOnly]
     internal sealed class FirebaseAuthenticationSession
     {
         private const int RefreshLeadSeconds = 60;

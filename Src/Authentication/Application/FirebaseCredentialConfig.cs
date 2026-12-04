@@ -2,6 +2,7 @@ using System;
 
 namespace HF_Firestore.Authentication.Application
 {
+    [Holdfast.Modding.ServerOnly]
     public sealed class FirebaseCredentialConfig
     {
         public string ApiKey { get; }

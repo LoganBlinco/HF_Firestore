@@ -8,6 +8,7 @@ using Newtonsoft.Json;
 
 namespace HF_Firestore.Authentication.Infrastructure
 {
+    [Holdfast.Modding.ServerOnly]
     internal sealed class FirebaseAuthenticationComms
     {
         private static readonly HttpClient SharedClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })

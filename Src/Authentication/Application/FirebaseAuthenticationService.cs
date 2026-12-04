@@ -6,6 +6,7 @@ using HF_Firestore.Authentication.Infrastructure;
 
 namespace HF_Firestore.Authentication.Application
 {
+    [Holdfast.Modding.ServerOnly]
     public sealed class FirebaseAuthenticationService
     {
         private readonly FirebaseAuthenticationComms _comms;

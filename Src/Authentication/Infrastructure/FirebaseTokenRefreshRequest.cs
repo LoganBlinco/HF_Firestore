@@ -3,6 +3,7 @@ using System.Net.Http;
 
 namespace HF_Firestore.Authentication.Infrastructure
 {
+    [Holdfast.Modding.ServerOnly]
     internal sealed class FirebaseTokenRefreshRequest
     {
         public string GrantType => "refresh_token";
