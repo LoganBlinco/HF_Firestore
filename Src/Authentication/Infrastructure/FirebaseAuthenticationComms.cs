@@ -32,8 +32,7 @@ namespace HF_Firestore.Authentication.Infrastructure
             var request = new FirebaseTokenRefreshRequest(refreshToken);
             using var content = request.ToFormContent();
             const string operation = "token refresh";
-            var token = await PostAsync<FirebaseTokenRefreshResponse>(_refreshEndpoint, content, operation, cancellationToken)
-                .ConfigureAwait(false);
+            var token = await PostAsync<FirebaseTokenRefreshResponse>(_refreshEndpoint, content, operation, cancellationToken);
             ValidateToken(token.IdToken, token.ExpiresInSeconds, operation);
             return new FirebaseSessionTokens(token.IdToken, token.RefreshToken, token.ExpiresInSeconds);
         }
@@ -43,8 +42,7 @@ namespace HF_Firestore.Authentication.Infrastructure
             var request = new FirebaseAnonymousSignInRequest();
             using var content = new StringContent(JsonConvert.SerializeObject(request), Encoding.UTF8, "application/json");
             const string operation = "anonymous sign-in";
-            var token = await PostAsync<FirebaseAnonymousSignInResponse>(_signInEndpoint, content, operation, cancellationToken)
-                .ConfigureAwait(false);
+            var token = await PostAsync<FirebaseAnonymousSignInResponse>(_signInEndpoint, content, operation, cancellationToken);
             ValidateToken(token.IdToken, token.ExpiresInSeconds, operation);
             if (string.IsNullOrWhiteSpace(token.RefreshToken))
                 throw new FormatException("Firebase anonymous sign-in did not return a refresh token.");
@@ -58,7 +56,7 @@ namespace HF_Firestore.Authentication.Infrastructure
             HttpResponseMessage response;
             try
             {
-                response = await SharedClient.PostAsync(endpoint, content, cancellationToken).ConfigureAwait(false);
+                response = await SharedClient.PostAsync(endpoint, content, cancellationToken);
             }
             catch (HttpRequestException)
             {
@@ -74,7 +72,7 @@ namespace HF_Firestore.Authentication.Infrastructure
                 if (!response.IsSuccessStatusCode)
                     throw new HttpRequestException($"Firebase {operation} failed with HTTP {(int)response.StatusCode}.");
 
-                var body = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                var body = await response.Content.ReadAsStringAsync();
                 try
                 {
                     var token = JsonConvert.DeserializeObject<TResponse>(body);

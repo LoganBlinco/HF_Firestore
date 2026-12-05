@@ -46,8 +46,8 @@ namespace HF_Firestore.Rest
                 throw new ArgumentException("A Firestore HTTPS URL is required.", nameof(url));
             }
 
-            var token = await _authentication.GetTokenAsync().ConfigureAwait(false);
-            return await sendRequest(token).ConfigureAwait(false);
+            var token = await _authentication.GetTokenAsync();
+            return await sendRequest(token);
         }
     }
 }

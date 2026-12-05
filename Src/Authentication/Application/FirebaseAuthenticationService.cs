@@ -22,12 +22,12 @@ namespace HF_Firestore.Authentication.Application
 
         public async Task InitAsync(CancellationToken cancellationToken = default)
         {
-            await _sessionGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+            await _sessionGate.WaitAsync(cancellationToken);
             try
             {
                 if (_session.RefreshToken != null) return;
 
-                var tokens = await _comms.SignInAsync(cancellationToken).ConfigureAwait(false);
+                var tokens = await _comms.SignInAsync(cancellationToken);
                 _session.Update(tokens, DateTimeOffset.UtcNow);
             }
             finally
@@ -38,7 +38,7 @@ namespace HF_Firestore.Authentication.Application
 
         public async Task<string> GetTokenAsync(CancellationToken cancellationToken = default)
         {
-            await _sessionGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+            await _sessionGate.WaitAsync(cancellationToken);
             try
             {
                 if (_session.CanReuseIdToken(DateTimeOffset.UtcNow))
@@ -52,7 +52,7 @@ namespace HF_Firestore.Authentication.Application
                 }
 
                 _session.InvalidateIdToken();
-                var tokens = await _comms.RefreshAsync(_session.RefreshToken, cancellationToken).ConfigureAwait(false);
+                var tokens = await _comms.RefreshAsync(_session.RefreshToken, cancellationToken);
                 _session.Update(tokens, DateTimeOffset.UtcNow);
                 return _session.IdToken;
             }
