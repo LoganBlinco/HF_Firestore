@@ -117,14 +117,14 @@ namespace HF_Firestore.Serialization
             return result;
         }
 
-        private static long ReadInteger(JToken token)
+        private static int ReadInteger(JToken token)
         {
-            if (long.TryParse(ReadText(token), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var value))
+            if (int.TryParse(ReadText(token), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var value))
             {
                 return value;
             }
 
-            throw new FormatException("Expected a signed 64-bit integer string.");
+            throw new FormatException("Expected a signed 32-bit integer string.");
         }
 
         private static JValue WriteNumber(double value)

@@ -2,9 +2,9 @@ namespace HF_Firestore.FirestoreAPI.Domain
 {
     public sealed record FirestoreInteger : FirestoreValue
     {
-        public long Value { get; }
+        public int Value { get; }
 
-        public FirestoreInteger(long value)
+        public FirestoreInteger(int value)
         {
             Value = value;
         }

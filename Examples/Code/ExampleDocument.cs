@@ -67,7 +67,7 @@ namespace HF_Firestore.Examples
             return new ExampleDocument(new ExampleFields(
                 new FirestoreString("Logan \"Falcon\" Reid"),
                 new FirestoreBoolean(true),
-                new FirestoreInteger(9007199254740993L),
+                new FirestoreInteger(int.MaxValue),
                 new FirestoreDouble(82.75),
                 new FirestoreFloat(0.625f),
                 new FirestoreTimestamp(new DateTimeOffset(2026, 11, 30, 12, 0, 0, TimeSpan.Zero)),
