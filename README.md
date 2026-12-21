@@ -2,6 +2,8 @@
 
 Firestore types, JSON serialization, and authenticated document requests for the Holdfast SDK.
 
+The HF_Firestore assembly contains Firestore value types and JSON serialization. It references Newtonsoft.Json.dll. The assembly references under Src/Authentication and Src/Rest route authentication and network requests into the mod’s server assembly.
+
 ## Authentication
 
 Enable **Anonymous** under **Authentication → Sign-in method** in the Firebase console. Create one `FirebaseAuthenticationService` from `HF_Firestore.Authentication.Application` per server process. Its `FirebaseCredentialConfig` requires the Firebase Web API key.
