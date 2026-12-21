@@ -2,7 +2,7 @@
 
 Firestore types, JSON serialization, and authenticated document requests for the Holdfast SDK.
 
-The consuming mod supplies Unity assembly definitions and references. Compile Firestore value types and serialization with Newtonsoft.Json.dll. Route `Src/Authentication` and `Src/Rest` to the mod’s server assembly.
+The consuming mod supplies Unity assembly definitions and references. Unity generates local `.meta` files for each checkout. Keep them out of Git so multiple mods can share one Unity project. Compile Firestore value types and serialization with Newtonsoft.Json.dll. Route `Src/Authentication` and `Src/Rest` to the mod’s server assembly.
 
 ## Authentication
 

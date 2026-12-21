@@ -105,8 +105,7 @@ InitTestScene*.unity*
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
-# Unity assembly layout belongs to the consuming mod.
+# Each mod owns its Unity GUIDs and assembly layout.
+*.meta
 *.asmdef
-*.asmdef.meta
 *.asmref
-*.asmref.meta
