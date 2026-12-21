@@ -2,7 +2,7 @@
 
 Firestore types, JSON serialization, and authenticated document requests for the Holdfast SDK.
 
-The HF_Firestore assembly contains Firestore value types and JSON serialization. It references Newtonsoft.Json.dll. The assembly references under Src/Authentication and Src/Rest route authentication and network requests into the mod’s server assembly.
+The consuming mod supplies Unity assembly definitions and references. Compile Firestore value types and serialization with Newtonsoft.Json.dll. Route `Src/Authentication` and `Src/Rest` to the mod’s server assembly.
 
 ## Authentication
 

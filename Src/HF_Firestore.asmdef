@@ -1,7 +1,0 @@
-{
-    "name": "HF_Firestore",
-    "autoReferenced": false,
-    "overrideReferences": true,
-    "precompiledReferences": ["Newtonsoft.Json.dll"],
-    "noEngineReferences": true
-}
