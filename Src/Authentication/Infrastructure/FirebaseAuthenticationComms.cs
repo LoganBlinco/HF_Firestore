@@ -69,6 +69,12 @@ namespace HF_Firestore.Authentication.Infrastructure
 
             using (response)
             {
+                // A denied token request is distinct from timeouts, throttling and service outages.
+                int status = (int)response.StatusCode;
+                if (status == 400 || status == 401 || status == 403)
+                {
+                    throw new FirebaseAuthenticationRejectedException();
+                }
                 if (!response.IsSuccessStatusCode)
                     throw new HttpRequestException($"Firebase {operation} failed with HTTP {(int)response.StatusCode}.");
 
